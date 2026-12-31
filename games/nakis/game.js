@@ -1,0 +1,15 @@
+(function () {
+  const S = window.NakisSim, LV = window.NAKIS_LEVELS, V = window.NakisView, sr = (f) => { const t = Math.floor(f / 60); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const css = document.createElement('style'); css.textContent = `.nk-ad{position:absolute;left:30px;top:24px;color:#fbf3e1;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;white-space:pre}.nk-ip{position:absolute;left:0;right:0;top:26px;text-align:center;color:#fbf3e1;font-weight:700;font-size:20px;padding:0 90px 0 250px}@media(max-width:900px){.nk-ip{top:60px;padding:0 20px;font-size:16px}}.nk-res{display:block;margin:4px auto 12px;max-width:100%;border-radius:8px;box-shadow:0 3px 14px rgba(60,35,10,.3)}`; document.head.append(css);
+  const resim = (i) => { const d = LV[i], k = document.createElement('canvas'), s = 34; k.width = d.w * s + 28; k.height = d.h * s + 28; const c = k.getContext('2d'); c.fillStyle = '#efe3c8'; c.fillRect(0, 0, k.width, k.height); c.translate(14, 14); V.desenCiz(c, d, i, s); return k.toDataURL(); };
+  GAMES.push({
+    id: 'nakis', tur: 'zeka', name: 'Nakış', line: 'İki iplik, tek kumaş. Boş kare kalmayacak.', local: true, sonBekle: 3000,
+    desc: 'Bulmaca. İkiniz aynı kumaşı aynı anda işlersiniz. Her kareden bir kez geçilir, ipler birbirini kesemez. Sonra köprüler, aynı anda varılan kalpler ve mandallar gelir. Son bölümde senin işaretlerini yalnız partnerin görür. Biten kumaşta kilim motifi çıkar.',
+    roles: [['Kırmızı ip', 'W A S D'], ['Sarı ip', 'ok tuşları']], keys: [['Fareyle çek', 'ipi götür'], ['W A S D, oklar', 'ipi götür'], ['Geri git', 'ilmeği sök'], ['R', 'kendi ipini baştan başlat'], ['1 2 3 4', 'tepki gönder']], localKeys: [['Fareyle çek', 'yakındaki ipi götür'], ['W A S D', 'kırmızı ip'], ['Oklar', 'sarı ip'], ['R', 'baştan başla']],
+    stages: LV.map((l) => l.name), extra: {}, music: (i) => ['sabah', 'aksam', 'gece'][Math.floor(i / 10) % 3], badge: (r) => sr(r.t), better: (a, b) => (a && a.t < b.t ? a : b),
+    begin(i) { const L = S.build(LV[i]); return { L, init: () => S.init(L), clone: S.clone, step: (s, u) => S.step(L, s, u), hash: (s) => fnv(JSON.stringify(S.clone(s))), over: (s) => (s.son ? { t: s.son } : null), card: (r) => ({ title: LV[i].name, html: `<img class="nk-res" alt="Bitmiş kilim motifi" src="${resim(i)}"><p>${sr(r.t)} sürdü.</p>` }) }; },
+    view(box, hud, sess, i, audio, o) { return new V.Gorunum(box, hud, sess.L, i, audio, o.role, o.local); },
+    poster(cv) { cv.width = 960; cv.height = 540; const box = document.createElement('div'), hud = document.createElement('div'), L = S.build(LV[25]), v = new V.Gorunum(box, hud, L, 25, { play() {}, tone() {}, hiss() {} }, 0, true); v.off.forEach((f) => f()); v.resize(960, 540, 1); v.s = 84; v.ox = 480 - L.w * 42; v.oy = 270 - L.h * 42; v.zemin(); const s = S.init(L); for (let n = 0; n < 400; n++) S.step(L, s, KAPAK[Math.floor(n / 9) % KAPAK.length]); v.uz = [s.y[0].length, s.y[1].length]; for (let n = 0; n < 40; n++) v.frame(s, s, 1, 1 / 60, {}); cv.getContext('2d').drawImage(v.cv, 0, 0); },
+  });
+  const KAPAK = [[2, 1], [8, 4], [2, 1], [4, 8], [1, 2], [8, 8], [2, 4]];
+})();

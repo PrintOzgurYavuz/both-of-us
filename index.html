@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İkimiz</title>
+<meta name="description" content="Uzaktan iki kişilik oyunlar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='9' fill='%23ef5b33'/><circle cx='21' cy='16' r='9' fill='%23f3b53a' fill-opacity='.9'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1><i class="dot a"></i><i class="dot b"></i>İkimiz</h1>
+    <div id="room"></div>
+  </header>
+  <nav id="suz" aria-label="Oyun türü"></nav>
+  <section id="shelf"></section>
+  <section id="detail" hidden></section>
+  <footer><label>Efekt <input id="vfx" type="range" min="0" max="1" step=".05"></label><label>Müzik <input id="vmu" type="range" min="0" max="1" step=".05"></label><span>Adın <input id="name" maxlength="14" placeholder="isteğe bağlı" autocomplete="off"></span></footer>
+</main>
+<div id="stage" hidden>
+  <div id="view"></div>
+  <div id="hud"></div>
+  <button id="menuBtn" aria-label="Menü">☰</button>
+  <div id="emoteBar"></div>
+  <div id="net" hidden></div>
+  <div id="card" hidden></div>
+</div>
+<div id="toast" role="status"></div>
+<script src="core/rollback.js"></script><script src="core/net.js"></script><script src="core/audio.js"></script>
+<script>window.GAMES = [];</script>
+<script src="games/tuytas/sim.js"></script><script src="games/tuytas/levels.js"></script><script src="games/tuytas/view.js"></script><script src="games/tuytas/game.js"></script>
+<script src="games/yaris/tracks.js"></script><script src="games/yaris/sim.js"></script><script src="games/yaris/view.js"></script><script src="games/yaris/game.js"></script>
+<script src="games/kornokta/levels.js"></script><script src="games/kornokta/sim.js"></script><script src="games/kornokta/view.js"></script><script src="games/kornokta/game.js"></script>
+<script src="games/nakis/sim.js"></script><script src="games/nakis/levels.js"></script><script src="games/nakis/view.js"></script><script src="games/nakis/game.js"></script>
+<script src="games/resim/sim.js"></script><script src="games/resim/levels.js"></script><script src="games/resim/view.js"></script><script src="games/resim/game.js"></script>
+<script src="games/demli/sim.js"></script><script src="games/demli/levels.js"></script><script src="games/demli/model.js"></script><script src="games/demli/view.js"></script><script src="games/demli/game.js"></script>
+<script src="games/kozciy/sim.js"></script><script src="games/kozciy/levels.js"></script><script src="games/kozciy/view.js"></script><script src="games/kozciy/game.js"></script>
+<script src="games/citpit/sim.js"></script><script src="games/citpit/levels.js"></script><script src="games/citpit/view.js"></script><script src="games/citpit/game.js"></script>
+<script src="games/bitisik/sim.js"></script><script src="games/bitisik/levels.js"></script><script src="games/bitisik/view.js"></script><script src="games/bitisik/game.js"></script>
+<script src="games/cizgili/sim.js"></script><script src="games/cizgili/levels.js"></script><script src="games/cizgili/view.js"></script><script src="games/cizgili/game.js"></script>
+<script src="games/elliyil/sim.js"></script><script src="games/elliyil/levels.js"></script><script src="games/elliyil/view.js"></script><script src="games/elliyil/game.js"></script>
+<script src="games/aynaayna/sim.js"></script><script src="games/aynaayna/levels.js"></script><script src="games/aynaayna/view.js"></script><script src="games/aynaayna/game.js"></script>
+<script src="games/fener/sim.js"></script><script src="games/fener/levels.js"></script><script src="games/fener/cizim.js"></script><script src="games/fener/harita.js"></script><script src="games/fener/deniz.js"></script><script src="games/fener/view.js"></script><script src="games/fener/game.js"></script>
+<script src="games/cark/sim.js"></script><script src="games/cark/levels.js"></script><script src="games/cark/cizim.js"></script><script src="games/cark/saatler.js"></script><script src="games/cark/view.js"></script><script src="games/cark/game.js"></script>
+<script src="games/buzevi/sim.js"></script><script src="games/buzevi/levels.js"></script><script src="games/buzevi/bot.js"></script><script src="games/buzevi/cizim.js"></script><script src="games/buzevi/sahne.js"></script><script src="games/buzevi/view.js"></script><script src="games/buzevi/game.js"></script>
+<script src="games/parke/sim.js"></script><script src="games/parke/levels.js"></script><script src="games/parke/bot.js"></script><script src="games/parke/cizim.js"></script><script src="games/parke/sahne.js"></script><script src="games/parke/view.js"></script><script src="games/parke/game.js"></script>
+<script src="core/shell.js"></script>
+</body>
+</html>
