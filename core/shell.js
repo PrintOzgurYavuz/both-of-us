@@ -112,12 +112,12 @@
     $('#home').hidden = true; $('#stage').hidden = false; $('#view').innerHTML = ''; $('#hud').innerHTML = ''; hideCard(); $('#emoteBar').hidden = local;
     const names = local ? (g.solo && !g.local ? [A.names[0], ''] : ['', '']) : role ? [A.names[1], A.names[0]] : [A.names[0], A.names[1]];
     A.play = { g, i, sess, rb, role, local, cur: s0, prev: s0, seen: s0, acc: 0, last: performance.now(), names: names.map(esc), t: 0, over: null, stall: 0 };
-    A.play.view = g.view($('#view'), $('#hud'), sess, i, au, { role: local ? 0 : role, local }); resize(); au.music(g.music(i));
+    A.play.view = g.view($('#view'), $('#hud'), sess, i, au, { role: local ? 0 : role, local }); duzen.basla(g.id, A.play.view.kalite ? 0.6 : 0.8 / Math.min(2, devicePixelRatio || 1), performance.now()); resize(); au.music(g.music(i));
     if (document.activeElement) document.activeElement.blur();
   }
   function stop() { A.iptal = A.epoch; if (A.play) { A.play.view.destroy(); A.play = null; } au.quiet(); au.music(null); hideCard(); netMsg(''); $('#stage').hidden = true; $('#home').hidden = false; $('#view').innerHTML = ''; drawRoom(); drawHome(); }
   function quit() { if (online()) { if (host()) { stop(); sendLobby(true); } else A.room.send({ t: 'ister', cik: 1 }); } else stop(); }
-  function resize() { const p = A.play; if (p) p.view.resize(innerWidth, innerHeight, Math.min(2, devicePixelRatio || 1)); }
+  function resize() { const p = A.play, d = Math.min(2, devicePixelRatio || 1); if (!p) return; if (p.view.kalite) p.view.kalite(duzen.q); p.view.resize(innerWidth, innerHeight, p.view.kalite ? d : d * duzen.q); } // kalite: 3B sahne küçülür, yazılar keskin kalır
   addEventListener('resize', resize);
   const netMsg = (t) => { const n = $('#net'); if (n.textContent !== t) n.textContent = t; n.hidden = !t; };
 
@@ -144,7 +144,7 @@
   for (let n = 0; n < 4; n++) { const b = el(`<button aria-label="Tepki ${n + 1}"><canvas width="88" height="88"></canvas></button>`), c = b.firstChild.getContext('2d'); c.translate(44, 38); drawEmote(c, n, 32); b.onclick = () => { emote(n); b.blur(); }; $('#emoteBar').append(b); }
 
   // Döngü: 60 Hz sabit adım, ekran tazelemesinden bağımsız
-  const STEP = 1000 / 60;
+  const STEP = 1000 / 60, duzen = new Kare();
   function advance(now) {
     const p = A.play; if (!p) return; p.acc += Math.min(p.rb ? 500 : 100, now - p.last); p.last = now;
     let n = 0; const paused = p.local && !$('#card').hidden && !p.over; if (paused) { p.acc = 0; return; }
@@ -162,8 +162,9 @@
     if (o) { p.over = o; const d = done[p.g.id] || (done[p.g.id] = {}); if (o.save !== false) { d[p.i] = p.g.better(d[p.i], o); store.set('ilerleme', done); } setTimeout(() => { if (A.play === p && p.over === o) winCard(p, o); }, p.g.sonBekle || 1300); }
     return kabul;
   }
-  function render(now) {
-    requestAnimationFrame(render); const p = A.play; if (!p) return; const dt = Math.min(0.05, (now - (render.l || now)) / 1000); render.l = now; advance(performance.now()); if (A.play !== p) return;
+  function render(now) { // çizim aralığını ve gerekirse çözünürlüğü core/kare.js seçer; oyun saati ekranın zaman damgasıyla yürür
+    requestAnimationFrame(render); const p = A.play; if (!p) { duzen.bos(now); return; } advance(Math.max(now, p.last)); if (A.play !== p) return;
+    const k = duzen.tik(now); if (!k) return; if (k.olcek) resize(); const dt = Math.min(0.05, k.dt / 1000);
     p.t += dt; p.view.frame(p.prev, p.cur, p.stall ? 1 : Math.min(1, p.acc / STEP), dt, { names: p.names, tag: Math.max(0, 6 - p.t), role: p.role, local: p.local, ping: A.room ? A.room.ping : 0 });
     if (!p.local && online()) netMsg(p.stall > 50 ? `${p.names[1 - p.role] || 'Partnerin'} bekleniyor` : '');
   }

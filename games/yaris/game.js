@@ -18,7 +18,7 @@
       const L = sess.L, me = o.role, v = new V.View(box, L, audio, me); hud.innerHTML = '<div class="yr pos"></div><div class="yr lap"></div><div class="yr spd"><span></span><small>km/sa</small></div><div class="yr nit"><i></i></div><div class="yr big"></div><div class="yr msg"></div><canvas class="yr map" width="340" height="340" style="width:170px;height:170px"></canvas><div class="yr tag"></div><div class="yr tag em"></div><div class="yr tag em"></div>';
       const [pos, lap, spd, nit, big, msg, map, tag, e0, e1] = hud.children, m = map.getContext('2d'), xs = L.s.map((p) => p.x), zs = L.s.map((p) => p.z), x0 = Math.min(...xs), z0 = Math.min(...zs), k = 300 / Math.max(Math.max(...xs) - x0, Math.max(...zs) - z0), X = (x) => 320 - (x - x0) * k, Z = (z) => 320 - (z - z0) * k, set = (e, t) => { if (e.textContent !== t) e.textContent = t; }, em = [null, null]; let sh = -1;
       return {
-        resize: (w, h, d) => v.resize(w, h, d), events: (a, b) => v.events(a, b), correct: (a, b, w) => v.correct(a, b, w), v,
+        resize: (w, h, d) => v.resize(w, h, d), kalite: (q) => v.kalite(q), events: (a, b) => v.events(a, b), correct: (a, b, w) => v.correct(a, b, w), v,
         emote(w, n) { em[w] = { n, t: 2.4 }; const e = [e0, e1][w]; e.innerHTML = '<canvas width="140" height="150" style="width:70px;height:75px"></canvas>'; const c = e.firstChild.getContext('2d'); c.translate(70, 62); drawEmote(c, n, 52); audio.play('emote', n); },
         frame(a, b, al, dt, info) {
           v.frame(a, b, al, dt); const c = b.cars[me], ord = Y.order(L, b), p = ord.indexOf(me) + 1, cd = Math.ceil((Y.START - b.f) / 60);
